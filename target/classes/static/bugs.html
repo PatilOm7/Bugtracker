@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BugTrackr - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Top Bar -->
+    <div class="topbar">
+        <h1>BugTrackr</h1>
+
+        <div>
+            <span id="welcomeText"></span>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <!-- Dashboard Statistics -->
+    <div class="stats">
+
+        <div class="card">
+            <h3>Total Bugs</h3>
+            <h2 id="totalBugs">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Open Bugs</h3>
+            <h2 id="openBugs">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Critical Bugs</h3>
+            <h2 id="criticalBugs">0</h2>
+        </div>
+
+    </div>
+
+    <!-- Add New Bug -->
+    <div class="addBugBox">
+        <h2>Report a New Bug</h2>
+
+        <input
+                type="text"
+                id="title"
+                placeholder="Bug Title"
+        >
+
+        <textarea
+                id="description"
+                placeholder="Description"
+        ></textarea>
+
+        <select id="priority">
+            <option value="LOW">Low</option>
+            <option value="MEDIUM">Medium</option>
+            <option value="HIGH">High</option>
+            <option value="CRITICAL">Critical</option>
+        </select>
+
+        <select id="status">
+            <option value="OPEN">Open</option>
+            <option value="IN_PROGRESS">In Progress</option>
+            <option value="RESOLVED">Resolved</option>
+            <option value="CLOSED">Closed</option>
+        </select>
+
+        <button onclick="createBug()">Add Bug</button>
+    </div>
+
+    <!-- Bug List -->
+    <div id="bugList"></div>
+
+</div>
+
+<script src="bugs.js"></script>
+
+</body>
+</html>
