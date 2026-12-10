@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BugTrackr Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+        🐞 <span>BugTrackr</span>
+    </div>
+
+    <div class="user-section">
+
+        <span id="welcomeText"></span>
+
+        <button class="logout-btn" onclick="logout()">
+            Logout
+        </button>
+
+    </div>
+
+</header>
+
+<!-- ================= MAIN ================= -->
+
+<div class="container">
+
+    <!-- ================= DASHBOARD ================= -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <h3>Total Bugs</h3>
+            <h1 id="totalBugs">0</h1>
+        </div>
+
+        <div class="stat-card">
+            <h3>Open</h3>
+            <h1 id="openBugs">0</h1>
+        </div>
+
+        <div class="stat-card">
+            <h3>In Progress</h3>
+            <h1 id="progressBugs">0</h1>
+        </div>
+
+        <div class="stat-card">
+            <h3>Resolved</h3>
+            <h1 id="resolvedBugs">0</h1>
+        </div>
+
+        <div class="stat-card">
+            <h3>Closed</h3>
+            <h1 id="closedBugs">0</h1>
+        </div>
+
+        <div class="stat-card critical">
+            <h3>Critical</h3>
+            <h1 id="criticalBugs">0</h1>
+        </div>
+
+    </section>
+
+    <!-- ================= SEARCH ================= -->
+
+    <section class="search-box">
+
+        <input
+                type="text"
+                id="searchInput"
+                placeholder="🔍 Search Bug..."
+                onkeyup="searchBug()">
+
+    </section>
+
+    <!-- ================= FILTER ================= -->
+
+    <section class="filters">
+
+        <select id="filterPriority" onchange="filterBugs()">
+
+            <option value="ALL">All Priority</option>
+
+            <option value="LOW">Low</option>
+
+            <option value="MEDIUM">Medium</option>
+
+            <option value="HIGH">High</option>
+
+            <option value="CRITICAL">Critical</option>
+
+        </select>
+
+        <select id="filterStatus" onchange="filterBugs()">
+
+            <option value="ALL">All Status</option>
+
+            <option value="OPEN">Open</option>
+
+            <option value="IN_PROGRESS">In Progress</option>
+
+            <option value="RESOLVED">Resolved</option>
+
+            <option value="CLOSED">Closed</option>
+
+        </select>
+
+    </section>
+
+    <!-- ================= FORM ================= -->
+
+    <section class="form-card">
+
+        <h2 id="formTitle">
+            Report New Bug
+        </h2>
+
+        <input
+                type="hidden"
+                id="bugId">
+
+        <input
+                type="text"
+                id="title"
+                placeholder="Bug Title">
+
+        <textarea
+                id="description"
+                placeholder="Bug Description"></textarea>
+
+        <div class="row">
+
+            <select id="priority">
+
+                <option value="LOW">Low</option>
+
+                <option value="MEDIUM">Medium</option>
+
+                <option value="HIGH">High</option>
+
+                <option value="CRITICAL">Critical</option>
+
+            </select>
+
+            <select id="status">
+
+                <option value="OPEN">Open</option>
+
+                <option value="IN_PROGRESS">In Progress</option>
+
+                <option value="RESOLVED">Resolved</option>
+
+                <option value="CLOSED">Closed</option>
+
+            </select>
+
+        </div>
+
+        <button
+                id="saveBtn"
+                onclick="saveBug()">
+
+            Add Bug
+
+        </button>
+
+    </section>
+
+    <!-- ================= BUG LIST ================= -->
+
+    <section>
+
+        <h2 class="list-title">
+
+            All Bugs
+
+        </h2>
+
+        <div id="bugList">
+
+        </div>
+
+    </section>
+
+</div>
+
+<script src="bugs.js"></script>
+
+</body>
+</html>
